@@ -1,0 +1,1674 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ANH HAO MEDIA — Nâng Cấp Locket Gold VIP Chính Chủ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #070709;
+            color: #fafafa;
+            overflow-x: hidden;
+        }
+        .glass {
+            background: rgba(20, 20, 25, 0.72);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .btn-gold {
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 50%, #d97706 100%);
+            color: #09090b;
+            font-weight: 800;
+            box-shadow: 0 10px 28px -6px rgba(245, 158, 11, 0.45);
+            transition: all 0.25s ease;
+        }
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 34px -6px rgba(245, 158, 11, 0.65);
+        }
+        .gold-text {
+            background: linear-gradient(135deg, #fde68a 0%, #fbbf24 45%, #f59e0b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .bg-grid {
+            background-size: 40px 40px;
+            background-image: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        }
+    </style>
+</head>
+<body class="bg-grid selection:bg-amber-500 selection:text-black">
+
+    <!-- Navbar -->
+    <header class="sticky top-0 z-50 glass border-b border-white/[0.08]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-3">
+            <!-- Brand -->
+            <a href="#" class="flex items-center gap-3 shrink-0">
+                <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-600 flex items-center justify-center text-black shadow-lg shadow-amber-500/25">
+                    <i data-lucide="heart" class="w-5 h-5 fill-black"></i>
+                </div>
+                <div>
+                    <div class="flex items-center gap-1.5">
+                        <span class="font-extrabold text-sm sm:text-base tracking-tight text-white">ANH HAO MEDIA</span>
+                        <span class="px-1.5 py-0.5 text-[9px] font-extrabold rounded bg-amber-500/20 text-amber-400 border border-amber-500/30">OFFICIAL</span>
+                    </div>
+                    <p class="text-[10px] text-zinc-400 tracking-wider uppercase">Locket Gold VIP Store</p>
+                </div>
+            </a>
+
+            <!-- Desktop Menu -->
+            <nav class="hidden lg:flex items-center gap-6 text-xs font-semibold text-zinc-300">
+                <a href="#pricing" class="hover:text-amber-400 transition-colors">Bảng Giá Gói VIP</a>
+                <a href="#features" class="hover:text-amber-400 transition-colors">Tính Năng Gold</a>
+                <a href="#guide" class="hover:text-amber-400 transition-colors">Cách Kích Hoạt</a>
+                <a href="#feedbacks" class="hover:text-amber-400 transition-colors flex items-center gap-1">
+                    <span>Feedback Khách Hàng</span>
+                    <span class="px-1.5 py-0.2 rounded bg-emerald-500/20 text-emerald-400 text-[10px]">4.98★</span>
+                </a>
+            </nav>
+
+            <!-- Right Actions: Auth + Orders + Quick QR -->
+            <div class="flex items-center gap-2 sm:gap-2.5">
+                <!-- Auth Area -->
+                <div id="auth-nav-area">
+                    <button onclick="openAuthModal('login')" class="px-3.5 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-xs font-bold text-white flex items-center gap-1.5 transition-all">
+                        <i data-lucide="user-circle" class="w-4 h-4 text-amber-400"></i>
+                        <span class="hidden sm:inline">Đăng Nhập / Đăng Ký</span>
+                        <span class="sm:hidden">Tài Khoản</span>
+                    </button>
+                </div>
+
+                <!-- Order History -->
+                <button onclick="openHistoryModal()" class="px-3 py-2 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-xs font-bold text-zinc-200 flex items-center gap-1.5 transition-all relative">
+                    <i data-lucide="receipt" class="w-4 h-4 text-amber-400"></i>
+                    <span class="hidden md:inline">Đơn Hàng</span>
+                    <span id="order-badge" class="px-1.5 py-0.2 rounded-full bg-amber-500 text-black text-[10px] font-extrabold">0</span>
+                </button>
+
+                <!-- Quick QR -->
+                <button onclick="openPaymentModal('Gói Vĩnh Viễn', 200000)" class="btn-gold px-3.5 sm:px-4 py-2 rounded-xl text-xs flex items-center gap-1.5">
+                    <i data-lucide="qr-code" class="w-4 h-4"></i>
+                    <span>Thanh Toán QR</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Live Ticker -->
+        <div class="bg-amber-500/[0.08] border-t border-amber-500/15 py-1.5 px-4 text-[11px] text-zinc-300">
+            <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+                <div class="flex items-center gap-2 truncate">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping shrink-0"></span>
+                    <span class="font-bold text-amber-400 shrink-0">ANH HAO MEDIA LIVE:</span>
+                    <span id="live-ticker-text" class="truncate">Khách hàng Minh Anh vừa kích hoạt <b>Gói Vĩnh Viễn (200.000đ)</b> qua Zalo trong 22 giây!</span>
+                </div>
+                <div class="hidden sm:flex items-center gap-4 shrink-0 text-[11px]">
+                    <span class="text-emerald-400 flex items-center gap-1"><i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Bảo hành 1 đổi 1</span>
+                    <a href="https://zalo.me/0359705623" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:underline flex items-center gap-1 font-bold">
+                        <i data-lucide="message-circle" class="w-3.5 h-3.5"></i> Zalo: 0359.705.623
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative pt-10 pb-16 sm:pt-16 sm:pb-24 px-4 sm:px-6 overflow-hidden">
+        <div class="absolute top-10 left-1/2 -translate-x-1/2 w-[620px] h-[320px] bg-amber-500/15 blur-[130px] rounded-full pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative">
+            <div class="lg:col-span-7 space-y-6">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-bold">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                    <span>NÂNG CẤP CHÍNH CHỦ QUA LINK LOCKET • KHÔNG CẦN MẬT KHẨU</span>
+                </div>
+
+                <h1 class="text-3xl sm:text-5xl lg:text-[54px] font-extrabold text-white leading-[1.12] tracking-tight">
+                    Nâng Cấp Tài Khoản <br>
+                    <span class="gold-text">Locket Gold VIP</span> <br>
+                    Quay Video 30s & 60s
+                </h1>
+
+                <p class="text-sm sm:text-base text-zinc-300 max-w-2xl leading-relaxed">
+                    Mở khóa toàn bộ đặc quyền <b class="text-white">quay video 30s & 60s HD</b>, đăng ảnh từ thư viện không giới hạn, xem ai đã xem ảnh, xóa quảng cáo và nhận huy hiệu Gold chính chủ. Có sẵn <b class="text-emerald-400">Gói Trải Nghiệm FREE 0đ</b> khi liên hệ qua Zalo!
+                </p>
+
+                <!-- Quick Package Pills -->
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <button onclick="openFreeZaloModal()" class="px-3.5 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-xs font-extrabold text-emerald-300 flex items-center gap-1.5 transition-all">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        <span>Trải Nghiệm FREE: 0đ (Zalo)</span>
+                    </button>
+                    <button onclick="openPaymentModal('Gói 1 Ngày', 10000)" class="px-3.5 py-2 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-xs font-bold text-zinc-200 transition-all">
+                        1 Ngày: <span class="text-amber-400">10.000đ</span>
+                    </button>
+                    <button onclick="openPaymentModal('Gói 1 Năm', 79000)" class="px-3.5 py-2 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-xs font-bold text-zinc-200 transition-all">
+                        1 Năm: <span class="text-amber-400">79.000đ</span>
+                    </button>
+                    <button onclick="openPaymentModal('Gói Vĩnh Viễn', 200000)" class="px-3.5 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-xs font-extrabold text-amber-300 transition-all">
+                        Vĩnh Viễn: 200.000đ
+                    </button>
+                </div>
+
+                <!-- Primary CTAs -->
+                <div class="flex flex-wrap items-center gap-3.5 pt-1">
+                    <a href="#pricing" class="btn-gold px-6 py-3.5 rounded-2xl text-sm flex items-center gap-2">
+                        <span>Xem Bảng Giá & Chọn Gói</span>
+                        <i data-lucide="arrow-down" class="w-4 h-4"></i>
+                    </a>
+                    <button onclick="openFreeZaloModal()" class="px-6 py-3.5 rounded-2xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/40 text-sky-300 font-extrabold text-sm flex items-center gap-2 transition-all">
+                        <i data-lucide="gift" class="w-4 h-4"></i>
+                        <span>Nhận Locket Gold FREE Qua Zalo</span>
+                    </button>
+                </div>
+
+                <!-- Key Stats -->
+                <div class="grid grid-cols-3 gap-4 pt-4 border-t border-white/10 max-w-lg">
+                    <div>
+                        <div class="text-xl sm:text-2xl font-extrabold text-white">16.500+</div>
+                        <div class="text-[11px] text-zinc-400">Tài khoản nâng cấp</div>
+                    </div>
+                    <div>
+                        <div class="text-xl sm:text-2xl font-extrabold text-amber-400">30 Giây</div>
+                        <div class="text-[11px] text-zinc-400">Kích hoạt qua Zalo</div>
+                    </div>
+                    <div>
+                        <div class="text-xl sm:text-2xl font-extrabold text-emerald-400">100%</div>
+                        <div class="text-[11px] text-zinc-400">An toàn chính chủ</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Mockup Card -->
+            <div class="lg:col-span-5 flex justify-center">
+                <div class="w-full max-w-sm glass rounded-[34px] p-5 border border-amber-500/35 shadow-[0_0_70px_rgba(245,158,11,0.18)] space-y-5 relative">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center text-black shadow-md">
+                                <i data-lucide="heart" class="w-5 h-5 fill-black"></i>
+                            </div>
+                            <div>
+                                <div class="font-extrabold text-white text-sm flex items-center gap-1">
+                                    <span>Locket Gold</span>
+                                    <i data-lucide="crown" class="w-4 h-4 text-amber-400 fill-amber-400"></i>
+                                </div>
+                                <span class="text-[11px] text-zinc-400">Phiên bản VIP Chính Chủ</span>
+                            </div>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-[10px] font-extrabold">
+                            ● GOLD ACTIVE
+                        </span>
+                    </div>
+
+                    <div class="rounded-3xl bg-gradient-to-b from-zinc-900 to-black border border-amber-500/25 p-5 space-y-5">
+                        <div class="flex items-center justify-between text-[11px]">
+                            <span class="px-2.5 py-1 rounded-full bg-red-500/15 text-red-400 font-bold">● REC • 30s / 60s HD</span>
+                            <span class="px-2.5 py-1 rounded-full bg-amber-500 text-black font-extrabold">GOLD UNLOCKED</span>
+                        </div>
+
+                        <div class="py-8 flex flex-col items-center justify-center text-center space-y-3">
+                            <div class="w-20 h-20 rounded-3xl bg-amber-500/15 border-2 border-amber-400 flex items-center justify-center shadow-[0_0_35px_rgba(251,191,36,0.35)]">
+                                <i data-lucide="heart" class="w-10 h-10 text-amber-400 fill-amber-400"></i>
+                            </div>
+                            <span class="px-3.5 py-1.5 rounded-full bg-white/[0.06] border border-white/10 text-xs font-bold text-amber-200">
+                                Đăng ảnh thư viện & Video 60s
+                            </span>
+                        </div>
+
+                        <div class="flex items-center justify-between text-xs text-zinc-300 pt-2 border-t border-white/10">
+                            <span class="flex items-center gap-1"><i data-lucide="image" class="w-3.5 h-3.5 text-amber-400"></i> Thư viện</span>
+                            <span class="w-9 h-9 rounded-full bg-amber-400 border-4 border-amber-200/40"></span>
+                            <span class="flex items-center gap-1"><i data-lucide="eye" class="w-3.5 h-3.5 text-emerald-400"></i> Ai đã xem</span>
+                        </div>
+                    </div>
+
+                    <button onclick="openFreeZaloModal()" class="w-full py-3 rounded-2xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/35 text-emerald-300 font-extrabold text-xs flex items-center justify-center gap-2 transition-all">
+                        <i data-lucide="sparkles" class="w-4 h-4"></i>
+                        <span>Dùng Thử Locket Gold FREE Ngay</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-16 sm:py-24 px-4 sm:px-6 border-t border-white/[0.06]">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
+                <span class="px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/25 text-amber-400 text-xs font-bold uppercase tracking-wider">Bảng Giá Dịch Vụ</span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-white">Chọn Gói Nâng Cấp Locket Gold</h2>
+                <p class="text-xs sm:text-sm text-zinc-400">Hỗ trợ trải nghiệm miễn phí qua Zalo trước khi nâng cấp. Kích hoạt siêu tốc 30 giây, bảo hành trọn thời gian sử dụng.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Package 0: FREE Trial via Zalo -->
+                <div class="glass rounded-3xl p-6 border border-emerald-500/35 flex flex-col justify-between space-y-6 relative overflow-hidden">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-[11px] font-extrabold">TRẢI NGHIỆM ZALO</span>
+                            <i data-lucide="gift" class="w-5 h-5 text-emerald-400"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-extrabold text-white">Gói Trải Nghiệm FREE</h3>
+                            <p class="text-xs text-zinc-400 mt-1">Dành cho khách muốn test thử tính năng Gold trước khi mua</p>
+                        </div>
+                        <div class="flex items-baseline gap-1.5">
+                            <span class="text-3xl font-extrabold text-emerald-400">0đ</span>
+                            <span class="text-xs text-zinc-400">/ Liên hệ Zalo</span>
+                        </div>
+                        <ul class="space-y-2.5 text-xs text-zinc-300 pt-2 border-t border-white/10">
+                            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i><span>Mở khóa huy hiệu Locket Gold</span></li>
+                            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i><span>Test quay video & đăng ảnh thư viện</span></li>
+                            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i><span>Kích hoạt qua Link Locket trên Zalo</span></li>
+                            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i><span>Không cần mật khẩu tài khoản</span></li>
+                        </ul>
+                    </div>
+                    <button onclick="openFreeZaloModal()" class="w-full py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-black font-extrabold text-xs flex items-center justify-center gap-2 transition-all shadow-lg shadow-emerald-500/20">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        <span>Nhận FREE Qua Zalo Ngay</span>
+                    </button>
+                </div>
+
+                <!-- Package 1: 1 Day -->
+                <div class="glass rounded-3xl p-6 border border-white/10 hover:border-amber-500/35 transition-all flex flex-col justify-between space-y-6">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="px-3 py-1 rounded-full bg-white/10 text-zinc-300 text-[11px] font-bold">DÙNG THỬ 24H</span>
+                            <i data-lucide="clock" class="w-5 h-5 text-zinc-400"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-extrabold text-white">Gói 1 Ngày VIP</h3>
+                            <p class="text-xs text-zinc-400 mt-1">Trải nghiệm đầy đủ toàn bộ tính năng cao cấp nhất</p>
+                        </div>
+                        <div class="flex items-baseline gap-1.5">
+                            <span class="text-3xl font-extrabold text-white">10.000đ</span>
+                            <span class="text-xs text-zinc-400">/ 24 giờ</span>
+                        </div>
+                        <ul class="space-y-2.5 text-xs text-zinc-300 pt-2 border-t border-white/10">
+                            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-amber-400 shrink-0"></i><span>Quay video 30s & 60s chất lượng HD</span></li>
+                            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-amber-400 shrink-0"></i><span>Đăng ảnh & video từ thư viện</span></li>
+                            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-amber-400 shrink-0"></i><span>Xem chi tiết ai đã xem bài đăng</span></li>
+                            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-amber-400 shrink-0"></i><span>Tặng kèm Spotify Premium 24h</span></li>
+                        </ul>
+                    </div>
+                    <button onclick="openPaymentModal('Gói 1 Ngày VIP', 10000)" class="w-full py-3.5 rounded-2xl bg-white/[0.08] hover:bg-amber-500 hover:text-black text-white font-extrabold text-xs flex items-center justify-center gap-2 transition-all">
+                        <i data-lucide="qr-code" class="w-4 h-4"></i>
+                        <span>Chọn Gói 10.000đ</span>
+                    </button>
+                </div>
+
+                <!-- Package 2: 1 Year -->
+                <div class="glass rounded-3xl p-6 border border-white/10 hover:border-amber-500/35 transition-all flex flex-col justify-between space-y-6">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="px-3 py-1 rounded-full bg-sky-500/15 text-sky-300 text-[11px] font-bold">TIẾT KIỆM</span>
+                            <i data-lucide="calendar" class="w-5 h-5 text-sky-400"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-extrabold text-white">Gói 1 Năm VIP</h3>
+                            <p class="text-xs text-zinc-400 mt-1">Sử dụng ổn định 12 tháng, chỉ hơn 6.000đ/tháng</p>
+                        </div>
+                        <div class="flex items-baseline gap-2">
+                            <span class="text-3xl font-extrabold text-white">79.000đ</span>
+                            <span class="text-xs text-zinc-500 line-through">299.000đ</span>
+                        </div>
+                        <ul class="space-y-2.5 text-xs text-zinc-300 pt-2 border-t border-white/10">
+                            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-amber-400 shrink-0"></i><span>Full tính năng Locket Gold 12 tháng</span></li>
+                            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-amber-400 shrink-0"></i><span>Mở khóa 35+ biểu tượng app & Filter AI</span></li>
+                            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-amber-400 shrink-0"></i><span>Tặng kèm Spotify Premium VIP</span></li>
+                            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-amber-400 shrink-0"></i><span>Bảo hành 1 đổi 1 suốt 1 năm</span></li>
+                        </ul>
+                    </div>
+                    <button onclick="openPaymentModal('Gói 1 Năm VIP', 79000)" class="w-full py-3.5 rounded-2xl bg-white/[0.08] hover:bg-amber-500 hover:text-black text-white font-extrabold text-xs flex items-center justify-center gap-2 transition-all">
+                        <i data-lucide="qr-code" class="w-4 h-4"></i>
+                        <span>Chọn Gói 79.000đ</span>
+                    </button>
+                </div>
+
+                <!-- Package 3: Lifetime (Best Seller) -->
+                <div class="glass rounded-3xl p-6 border-2 border-amber-500 flex flex-col justify-between space-y-6 relative shadow-[0_0_50px_rgba(245,158,11,0.18)]">
+                    <div class="absolute -top-3.5 right-5 px-3 py-1 rounded-full bg-amber-500 text-black text-[10px] font-extrabold uppercase tracking-wider shadow">
+                        ★ BÁN CHẠY NHẤT
+                    </div>
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-[11px] font-extrabold">TRỌN ĐỜI VIP</span>
+                            <i data-lucide="crown" class="w-5 h-5 text-amber-400 fill-amber-400"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-extrabold text-white">Gói Vĩnh Viễn VIP</h3>
+                            <p class="text-xs text-zinc-400 mt-1">Thanh toán 1 lần duy nhất — Sử dụng trọn đời</p>
+                        </div>
+                        <div class="flex items-baseline gap-2">
+                            <span class="text-3xl font-extrabold gold-text">200.000đ</span>
+                            <span class="text-xs text-zinc-500 line-through">890.000đ</span>
+                        </div>
+                        <ul class="space-y-2.5 text-xs text-zinc-200 pt-2 border-t border-white/10">
+                            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-amber-400 shrink-0"></i><span>Kích hoạt Locket Gold vĩnh viễn chính chủ</span></li>
+                            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-amber-400 shrink-0"></i><span>Quay video 30s & 60s + Tải ảnh không giới hạn</span></li>
+                            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-amber-400 shrink-0"></i><span>Tặng kèm Spotify Premium & Filter AI VIP</span></li>
+                            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-amber-400 shrink-0"></i><span>Bảo hành trọn đời — Hỗ trợ đổi máy miễn phí</span></li>
+                        </ul>
+                    </div>
+                    <button onclick="openPaymentModal('Gói Vĩnh Viễn VIP', 200000)" class="btn-gold w-full py-3.5 rounded-2xl text-xs flex items-center justify-center gap-2">
+                        <i data-lucide="zap" class="w-4 h-4"></i>
+                        <span>Nâng Cấp Vĩnh Viễn 200k</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features & Guide Section -->
+    <section id="features" class="py-16 px-4 sm:px-6 border-t border-white/[0.06] bg-white/[0.01]">
+        <div id="guide" class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+            <div class="space-y-5">
+                <span class="px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/25 text-amber-400 text-xs font-bold">QUY TRÌNH 3 BƯỚC SIÊU TỐC</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Kích Hoạt Chỉ Qua Link Locket — An Toàn Tuyệt Đối 100%</h2>
+                <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">Hệ thống của ANH HAO MEDIA kích hoạt trực tiếp qua đường dẫn kết bạn Locket của bạn. Tuyệt đối không yêu cầu mật khẩu Apple ID hay tài khoản cá nhân.</p>
+
+                <div class="space-y-3.5 pt-2">
+                    <div class="glass rounded-2xl p-4 flex items-start gap-3.5">
+                        <div class="w-8 h-8 rounded-xl bg-amber-500 text-black font-extrabold text-sm flex items-center justify-center shrink-0">1</div>
+                        <div>
+                            <h4 class="font-bold text-white text-sm">Chọn gói dịch vụ hoặc nhận bản FREE</h4>
+                            <p class="text-xs text-zinc-400 mt-0.5">Bấm chọn gói VIP để quét mã VietQR MB Bank hoặc chọn gói Trải Nghiệm FREE 0đ.</p>
+                        </div>
+                    </div>
+                    <div class="glass rounded-2xl p-4 flex items-start gap-3.5">
+                        <div class="w-8 h-8 rounded-xl bg-amber-500 text-black font-extrabold text-sm flex items-center justify-center shrink-0">2</div>
+                        <div>
+                            <h4 class="font-bold text-white text-sm">Bấm nút Liên Hệ Zalo gửi Link Locket</h4>
+                            <p class="text-xs text-zinc-400 mt-0.5">Mở ứng dụng Locket $\rightarrow$ Sao chép Link kết bạn và gửi qua Zalo <b class="text-sky-400">0359.705.623</b>.</p>
+                        </div>
+                    </div>
+                    <div class="glass rounded-2xl p-4 flex items-start gap-3.5">
+                        <div class="w-8 h-8 rounded-xl bg-emerald-500 text-black font-extrabold text-sm flex items-center justify-center shrink-0">3</div>
+                        <div>
+                            <h4 class="font-bold text-white text-sm">Tận hưởng Locket Gold sau 30 giây</h4>
+                            <p class="text-xs text-zinc-400 mt-0.5">Đội ngũ kỹ thuật kích hoạt ngay lập tức, khởi động lại app Locket là thấy huy hiệu Gold.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="glass rounded-3xl p-5 border border-white/10 space-y-2.5">
+                    <div class="w-10 h-10 rounded-2xl bg-amber-500/15 text-amber-400 flex items-center justify-center">
+                        <i data-lucide="video" class="w-5 h-5"></i>
+                    </div>
+                    <h4 class="font-bold text-white text-sm">Quay Video 30s & 60s</h4>
+                    <p class="text-xs text-zinc-400 leading-relaxed">Phá bỏ giới hạn quay ngắn mặc định, lưu giữ trọn vẹn khoảnh khắc sắc nét gửi lên màn hình chính bạn bè.</p>
+                </div>
+                <div class="glass rounded-3xl p-5 border border-white/10 space-y-2.5">
+                    <div class="w-10 h-10 rounded-2xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center">
+                        <i data-lucide="image-plus" class="w-5 h-5"></i>
+                    </div>
+                    <h4 class="font-bold text-white text-sm">Đăng Ảnh Thư Viện</h4>
+                    <p class="text-xs text-zinc-400 leading-relaxed">Tải ảnh và video có sẵn từ album điện thoại lên Locket bất kỳ lúc nào mà không bị giới hạn.</p>
+                </div>
+                <div class="glass rounded-3xl p-5 border border-white/10 space-y-2.5">
+                    <div class="w-10 h-10 rounded-2xl bg-sky-500/15 text-sky-400 flex items-center justify-center">
+                        <i data-lucide="eye" class="w-5 h-5"></i>
+                    </div>
+                    <h4 class="font-bold text-white text-sm">Xem Ai Đã Xem Ảnh</h4>
+                    <p class="text-xs text-zinc-400 leading-relaxed">Hiển thị đầy đủ danh sách bạn bè đã xem và thả cảm xúc cho từng khoảnh khắc của bạn.</p>
+                </div>
+                <div class="glass rounded-3xl p-5 border border-white/10 space-y-2.5">
+                    <div class="w-10 h-10 rounded-2xl bg-purple-500/15 text-purple-400 flex items-center justify-center">
+                        <i data-lucide="palette" class="w-5 h-5"></i>
+                    </div>
+                    <h4 class="font-bold text-white text-sm">35+ Icon App & Filter AI</h4>
+                    <p class="text-xs text-zinc-400 leading-relaxed">Tùy biến biểu tượng ứng dụng Locket Gold sang trọng cùng bộ lọc màu độc quyền.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Professional Customer Feedbacks Section -->
+    <section id="feedbacks" class="py-16 sm:py-24 px-4 sm:px-6 border-t border-white/[0.06]">
+        <div class="max-w-7xl mx-auto">
+            <!-- Header & Rating Summary -->
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+                <div class="space-y-3 max-w-2xl">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 text-xs font-bold">
+                        <i data-lucide="badge-check" class="w-3.5 h-3.5"></i>
+                        <span>ĐÁNH GIÁ XÁC THỰC TỪ KHÁCH HÀNG ĐÃ KÍCH HOẠT</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold text-white">Feedback Thực Tế & Độ Uy Tín</h2>
+                    <p class="text-xs sm:text-sm text-zinc-400">Hàng nghìn khách hàng đã nâng cấp thành công Locket Gold VIP và trải nghiệm miễn phí qua Zalo ANH HAO MEDIA.</p>
+                </div>
+
+                <!-- Overall Rating Box + Write Feedback Button -->
+                <div class="glass rounded-3xl p-5 sm:p-6 border border-amber-500/30 flex flex-col sm:flex-row items-stretch sm:items-center gap-5 shrink-0 shadow-[0_0_40px_rgba(245,158,11,0.08)]">
+                    <div class="flex items-center gap-4">
+                        <div>
+                            <div class="flex items-baseline gap-1.5">
+                                <span class="text-4xl font-extrabold text-white tracking-tight">4.98</span>
+                                <span class="text-sm text-zinc-400 font-semibold">/ 5.0</span>
+                            </div>
+                            <div class="flex items-center gap-1 text-amber-400 my-1">
+                                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                            </div>
+                            <span class="text-[11px] text-zinc-400">3.480+ đánh giá xác thực</span>
+                        </div>
+
+                        <!-- Star Distribution Bars -->
+                        <div class="hidden xl:flex flex-col gap-1 w-36 text-[10px] text-zinc-400 border-l border-white/10 pl-4">
+                            <div class="flex items-center gap-1.5">
+                                <span class="w-6 text-zinc-300 font-bold">5★</span>
+                                <div class="flex-1 h-1.5 rounded-full bg-white/10 overflow-hidden"><div class="h-full bg-amber-400 rounded-full" style="width: 96%"></div></div>
+                                <span class="w-7 text-right">96%</span>
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <span class="w-6 text-zinc-300 font-bold">4★</span>
+                                <div class="flex-1 h-1.5 rounded-full bg-white/10 overflow-hidden"><div class="h-full bg-amber-400/80 rounded-full" style="width: 3%"></div></div>
+                                <span class="w-7 text-right">3%</span>
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <span class="w-6 text-zinc-300 font-bold">3★</span>
+                                <div class="flex-1 h-1.5 rounded-full bg-white/10 overflow-hidden"><div class="h-full bg-zinc-500 rounded-full" style="width: 1%"></div></div>
+                                <span class="w-7 text-right">1%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="hidden sm:block h-12 w-px bg-white/10"></div>
+
+                    <div class="flex flex-col justify-center gap-1.5 text-xs">
+                        <div class="flex items-center gap-2 text-emerald-400 font-bold">
+                            <i data-lucide="zap" class="w-3.5 h-3.5"></i>
+                            <span>99.8% Kích hoạt dưới 30s</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-sky-400 font-bold">
+                            <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+                            <span>100% Bảo hành trọn gói</span>
+                        </div>
+                    </div>
+
+                    <button onclick="openFeedbackModal()" class="btn-gold px-5 py-3.5 rounded-2xl text-xs sm:text-sm flex items-center justify-center gap-2 shrink-0">
+                        <i data-lucide="message-square-plus" class="w-4 h-4"></i>
+                        <span>Viết Đánh Giá</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Trust Metrics Strip -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-6">
+                <div class="glass rounded-2xl p-4 border border-white/[0.07] flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center shrink-0">
+                        <i data-lucide="crown" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <div class="text-base sm:text-lg font-extrabold text-white">9.420+</div>
+                        <div class="text-[11px] text-zinc-400">Khách dùng Gói Vĩnh Viễn</div>
+                    </div>
+                </div>
+                <div class="glass rounded-2xl p-4 border border-white/[0.07] flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0">
+                        <i data-lucide="video" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <div class="text-base sm:text-lg font-extrabold text-white">30s & 60s</div>
+                        <div class="text-[11px] text-zinc-400">Quay video mượt 100%</div>
+                    </div>
+                </div>
+                <div class="glass rounded-2xl p-4 border border-white/[0.07] flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center shrink-0">
+                        <i data-lucide="message-circle" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <div class="text-base sm:text-lg font-extrabold text-white">&lt; 30 Giây</div>
+                        <div class="text-[11px] text-zinc-400">Tốc độ phản hồi Zalo</div>
+                    </div>
+                </div>
+                <div class="glass rounded-2xl p-4 border border-white/[0.07] flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-purple-500/15 text-purple-400 flex items-center justify-center shrink-0">
+                        <i data-lucide="repeat" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <div class="text-base sm:text-lg font-extrabold text-white">94.6%</div>
+                        <div class="text-[11px] text-zinc-400">Khách FREE nâng cấp VIP</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Advanced Filter, Proof Toggle & Search Toolbar -->
+            <div class="glass rounded-2xl p-3.5 sm:p-4 border border-white/10 mb-8 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button onclick="filterFeedbacks('all')" id="fb-tab-all" class="fb-tab px-3.5 py-2 rounded-xl text-xs font-extrabold bg-amber-500 text-black transition-all">
+                            Tất Cả Đánh Giá (12)
+                        </button>
+                        <button onclick="filterFeedbacks('Vĩnh Viễn 200k')" id="fb-tab-Vĩnh Viễn 200k" class="fb-tab px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/[0.04] text-zinc-300 hover:text-white transition-all">
+                            Gói Vĩnh Viễn (200k)
+                        </button>
+                        <button onclick="filterFeedbacks('Gói 1 Năm 79k')" id="fb-tab-Gói 1 Năm 79k" class="fb-tab px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/[0.04] text-zinc-300 hover:text-white transition-all">
+                            Gói 1 Năm (79k)
+                        </button>
+                        <button onclick="filterFeedbacks('Gói 1 Ngày 10k')" id="fb-tab-Gói 1 Ngày 10k" class="fb-tab px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/[0.04] text-zinc-300 hover:text-white transition-all">
+                            Gói 1 Ngày (10k)
+                        </button>
+                        <button onclick="filterFeedbacks('Trải Nghiệm FREE')" id="fb-tab-Trải Nghiệm FREE" class="fb-tab px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/[0.04] text-zinc-300 hover:text-white transition-all">
+                            Trải Nghiệm FREE Zalo
+                        </button>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2 w-full lg:w-auto">
+                        <button onclick="toggleProofOnlyFilter()" id="fb-proof-only-btn" class="px-3 py-2 rounded-xl text-xs font-semibold bg-white/[0.04] border border-white/10 text-zinc-300 hover:text-white flex items-center gap-1.5 transition-all">
+                            <i data-lucide="image" class="w-3.5 h-3.5 text-amber-400"></i>
+                            <span>Có Minh Chứng Bill/App</span>
+                        </button>
+                        <select id="fb-sort-select" onchange="renderFeedbacks(currentFbFilter)" class="px-3 py-2 rounded-xl text-xs font-semibold bg-zinc-900 border border-white/10 text-zinc-200 focus:outline-none focus:border-amber-500/50">
+                            <option value="newest">Sắp xếp: Mới nhất</option>
+                            <option value="helpful">Sắp xếp: Hữu ích nhất</option>
+                        </select>
+                        <div class="relative flex-1 sm:w-48">
+                            <i data-lucide="search" class="w-3.5 h-3.5 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                            <input id="fb-search-input" type="text" oninput="renderFeedbacks(currentFbFilter)" placeholder="Tìm thiết bị, từ khóa..." class="w-full pl-8 pr-3 py-2 rounded-xl text-xs bg-zinc-900/90 border border-white/10 text-white placeholder-zinc-500 focus:outline-none focus:border-amber-500/50">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feedback Cards Grid -->
+            <div id="feedbacks-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Rendered via JS -->
+            </div>
+
+            <!-- Show More / Less Feedbacks Toggle -->
+            <div id="feedbacks-more-wrapper" class="mt-8 text-center">
+                <button id="toggle-more-fb-btn" onclick="toggleMoreFeedbacks()" class="px-6 py-3 rounded-2xl glass hover:border-amber-500/45 text-xs sm:text-sm font-bold text-amber-300 inline-flex items-center gap-2 transition-all">
+                    <span>Xem Thêm Đánh Giá Khách Hàng</span>
+                    <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/[0.08] py-12 px-4 sm:px-6 bg-black/60">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-600 flex items-center justify-center text-black">
+                    <i data-lucide="heart" class="w-5 h-5 fill-black"></i>
+                </div>
+                <div>
+                    <div class="font-extrabold text-white text-sm">ANH HAO MEDIA — LOCKET GOLD VIP</div>
+                    <div class="text-xs text-zinc-400">Hệ thống nâng cấp Locket Gold chính chủ • Bảo hành 1 đổi 1</div>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3">
+                <button onclick="openFreeZaloModal()" class="px-4 py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/35 text-emerald-300 text-xs font-extrabold flex items-center gap-2 transition-all">
+                    <i data-lucide="gift" class="w-4 h-4"></i>
+                    <span>Nhận Locket Gold FREE</span>
+                </button>
+                <a href="https://zalo.me/0359705623" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-white text-xs font-extrabold flex items-center gap-2 transition-all">
+                    <i data-lucide="message-circle" class="w-4 h-4"></i>
+                    <span>Liên Hệ Zalo: 0359.705.623</span>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Zalo Button -->
+    <a href="https://zalo.me/0359705623" target="_blank" rel="noopener noreferrer" class="fixed bottom-5 right-5 z-40 px-4 py-3 rounded-2xl bg-sky-500 hover:bg-sky-400 text-white font-extrabold text-xs shadow-2xl shadow-sky-500/40 flex items-center gap-2 transition-all hover:scale-105">
+        <i data-lucide="message-circle" class="w-4 h-4"></i>
+        <span>Chat Zalo Hỗ Trợ</span>
+    </a>
+
+    <!-- ================= AUTH MODAL (LOGIN & REGISTER) ================= -->
+    <div id="auth-modal" class="fixed inset-0 z-[80] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+        <div class="glass rounded-3xl max-w-md w-full p-6 sm:p-7 border border-amber-500/30 shadow-2xl space-y-5 relative">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center">
+                        <i data-lucide="shield" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 id="auth-modal-title" class="text-base font-extrabold text-white">Đăng Nhập Tài Khoản</h3>
+                        <p class="text-[11px] text-zinc-400">Thành viên ANH HAO MEDIA</p>
+                    </div>
+                </div>
+                <button onclick="closeAuthModal()" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-zinc-400 hover:text-white">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <!-- Tabs -->
+            <div class="grid grid-cols-2 gap-2 p-1 rounded-2xl bg-zinc-900/90 border border-white/10">
+                <button type="button" id="tab-login-btn" onclick="switchAuthTab('login')" class="py-2.5 rounded-xl text-xs font-extrabold bg-amber-500 text-black transition-all">Đăng Nhập</button>
+                <button type="button" id="tab-register-btn" onclick="switchAuthTab('register')" class="py-2.5 rounded-xl text-xs font-bold text-zinc-400 hover:text-white transition-all">Đăng Ký Mới</button>
+            </div>
+
+            <!-- Login Form -->
+            <form id="login-form" onsubmit="handleLoginSubmit(event)" class="space-y-3.5">
+                <div class="space-y-1.5">
+                    <label class="text-xs font-bold text-zinc-300">Tên đăng nhập hoặc SĐT Zalo *</label>
+                    <input id="login-username" type="text" required placeholder="Nhập tên đăng nhập..." class="w-full px-4 py-3 rounded-xl bg-zinc-900/90 border border-white/10 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-amber-500">
+                </div>
+                <div class="space-y-1.5">
+                    <label class="text-xs font-bold text-zinc-300">Mật khẩu *</label>
+                    <input id="login-password" type="password" required placeholder="••••••••" class="w-full px-4 py-3 rounded-xl bg-zinc-900/90 border border-white/10 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-amber-500">
+                </div>
+                <button type="submit" class="btn-gold w-full py-3.5 rounded-2xl text-xs sm:text-sm">Đăng Nhập Ngay</button>
+            </form>
+
+            <!-- Register Form -->
+            <form id="register-form" onsubmit="handleRegisterSubmit(event)" class="space-y-3.5 hidden">
+                <div class="space-y-1.5">
+                    <label class="text-xs font-bold text-zinc-300">Họ và Tên hiển thị *</label>
+                    <input id="reg-fullname" type="text" required placeholder="VD: Nguyễn Minh Anh" class="w-full px-4 py-3 rounded-xl bg-zinc-900/90 border border-white/10 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-amber-500">
+                </div>
+                <div class="space-y-1.5">
+                    <label class="text-xs font-bold text-zinc-300">Tên đăng nhập / SĐT Zalo *</label>
+                    <input id="reg-username" type="text" required placeholder="VD: minhanh09" class="w-full px-4 py-3 rounded-xl bg-zinc-900/90 border border-white/10 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-amber-500">
+                </div>
+                <div class="space-y-1.5">
+                    <label class="text-xs font-bold text-zinc-300">Link Locket mặc định (tùy chọn)</label>
+                    <input id="reg-locket" type="text" placeholder="https://locket.camera/links/..." class="w-full px-4 py-3 rounded-xl bg-zinc-900/90 border border-white/10 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-amber-500">
+                </div>
+                <div class="space-y-1.5">
+                    <label class="text-xs font-bold text-zinc-300">Tạo mật khẩu *</label>
+                    <input id="reg-password" type="password" required minlength="4" placeholder="Tối thiểu 4 ký tự" class="w-full px-4 py-3 rounded-xl bg-zinc-900/90 border border-white/10 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-amber-500">
+                </div>
+                <button type="submit" class="btn-gold w-full py-3.5 rounded-2xl text-xs sm:text-sm">Tạo Tài Khoản Thành Viên</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ================= FREE ZALO TRIAL MODAL ================= -->
+    <div id="free-zalo-modal" class="fixed inset-0 z-[80] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+        <div class="glass rounded-3xl max-w-md w-full p-6 sm:p-7 border border-emerald-500/40 shadow-2xl space-y-5">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 rounded-2xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
+                        <i data-lucide="gift" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-base font-extrabold text-white">Nhận Locket Gold FREE (0đ)</h3>
+                        <p class="text-[11px] text-emerald-400 font-semibold">Kích hoạt trực tiếp qua Zalo ANH HAO MEDIA</p>
+                    </div>
+                </div>
+                <button onclick="closeFreeZaloModal()" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-zinc-400 hover:text-white">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/25 text-xs text-zinc-200 leading-relaxed">
+                Nhập <b>Link Locket kết bạn</b> của bạn bên dưới, hệ thống sẽ tự động sao chép tin nhắn mẫu và mở thẳng Zalo <b>0359.705.623</b> để kích hoạt trải nghiệm miễn phí!
+            </div>
+
+            <div class="space-y-3">
+                <div class="space-y-1.5">
+                    <label class="text-xs font-bold text-zinc-300">Link Locket Kết Bạn Của Bạn *</label>
+                    <input id="free-locket-link" type="text" placeholder="https://locket.camera/links/..." class="w-full px-4 py-3 rounded-xl bg-zinc-900/90 border border-white/10 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-emerald-500">
+                </div>
+                <div class="space-y-1.5">
+                    <label class="text-xs font-bold text-zinc-300">Tên của bạn (tùy chọn)</label>
+                    <input id="free-customer-name" type="text" placeholder="VD: Minh Anh" class="w-full px-4 py-3 rounded-xl bg-zinc-900/90 border border-white/10 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-emerald-500">
+                </div>
+            </div>
+
+            <button onclick="submitFreeZaloRequest()" class="w-full py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-black font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all shadow-lg shadow-emerald-500/25">
+                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                <span>Sao Chép Tin Nhắn & Mở Zalo Nhận FREE</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ================= PAYMENT QR MODAL (WITH ZALO BUTTON AFTER PAYMENT) ================= -->
+    <div id="payment-modal" class="fixed inset-0 z-[80] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+        <div class="glass rounded-3xl max-w-lg w-full p-6 sm:p-7 border border-amber-500/35 shadow-2xl space-y-5 max-h-[92vh] overflow-y-auto">
+            <div class="flex items-center justify-between">
+                <div>
+                    <span class="text-[10px] font-extrabold text-amber-400 uppercase tracking-wider">Cổng Thanh Toán Tự Động VietQR</span>
+                    <h3 id="pay-pkg-title" class="text-lg font-extrabold text-white">Gói Vĩnh Viễn VIP — 200.000đ</h3>
+                </div>
+                <button onclick="closePaymentModal()" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-zinc-400 hover:text-white">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <!-- Step 1: QR & Info -->
+            <div id="payment-step-qr" class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center bg-zinc-900/80 p-4 rounded-2xl border border-white/10">
+                    <div class="bg-white p-2.5 rounded-2xl mx-auto">
+                        <img id="vietqr-img" src="https://img.vietqr.io/image/MB-0359705623-compact2.png?amount=200000&addInfo=ANHHAOLOCKET&accountName=ANH%20HAO%20MEDIA" alt="VietQR MB Bank" class="w-40 h-40 object-contain">
+                    </div>
+                    <div class="space-y-2 text-xs">
+                        <div>
+                            <span class="text-zinc-400 block">Ngân hàng thụ hưởng:</span>
+                            <span class="font-extrabold text-white">MB Bank (Quân Đội)</span>
+                        </div>
+                        <div>
+                            <span class="text-zinc-400 block">Số tài khoản:</span>
+                            <div class="flex items-center gap-2">
+                                <span class="font-mono font-extrabold text-amber-400 text-sm">0359705623</span>
+                                <button onclick="copyText('0359705623', 'Đã sao chép số tài khoản!')" class="px-2 py-0.5 rounded bg-white/10 hover:bg-white/20 text-[10px] font-bold">Copy</button>
+                            </div>
+                        </div>
+                        <div>
+                            <span class="text-zinc-400 block">Số tiền thanh toán:</span>
+                            <span id="pay-amount-text" class="font-extrabold text-emerald-400 text-base">200.000đ</span>
+                        </div>
+                        <div>
+                            <span class="text-zinc-400 block">Nội dung chuyển khoản:</span>
+                            <div class="flex items-center gap-2">
+                                <span id="pay-memo-text" class="font-mono font-extrabold text-sky-400">LK9999</span>
+                                <button onclick="copyText(document.getElementById('pay-memo-text').textContent, 'Đã sao chép nội dung CK!')" class="px-2 py-0.5 rounded bg-white/10 hover:bg-white/20 text-[10px] font-bold">Copy</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-1.5">
+                    <label class="text-xs font-bold text-zinc-300">Link Locket Kết Bạn Của Bạn *</label>
+                    <input id="pay-locket-link" type="text" placeholder="https://locket.camera/links/..." class="w-full px-4 py-3 rounded-xl bg-zinc-900/90 border border-white/10 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-amber-500">
+                </div>
+
+                <button onclick="confirmPaymentCompleted()" class="btn-gold w-full py-3.5 rounded-2xl text-xs sm:text-sm flex items-center justify-center gap-2">
+                    <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                    <span>Tôi Đã Chuyển Khoản Xong</span>
+                </button>
+            </div>
+
+            <!-- Step 2: Payment Success + Direct Zalo Button -->
+            <div id="payment-step-success" class="hidden space-y-4 text-center py-2">
+                <div class="w-16 h-16 rounded-full bg-emerald-500/20 border-2 border-emerald-400 text-emerald-400 flex items-center justify-center mx-auto">
+                    <i data-lucide="check" class="w-8 h-8"></i>
+                </div>
+                <div class="space-y-1">
+                    <h4 class="text-lg font-extrabold text-white">Ghi Nhận Thanh Toán Thành Công!</h4>
+                    <p class="text-xs text-zinc-300">Mã đơn hàng <b id="success-order-id" class="text-amber-400">#LK8888</b> đã được lưu. Bấm ngay nút <b>Liên Hệ Zalo</b> bên dưới để gửi Link Locket kích hoạt trong 30 giây!</p>
+                </div>
+
+                <div class="p-3.5 rounded-2xl bg-sky-500/10 border border-sky-500/30 text-left text-xs space-y-1">
+                    <div class="text-zinc-400">Thông tin gửi kích hoạt:</div>
+                    <div id="success-order-summary" class="font-bold text-white">Gói Vĩnh Viễn VIP • 200.000đ</div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                    <a href="https://zalo.me/0359705623" target="_blank" rel="noopener noreferrer" onclick="copyOrderToZalo()" class="py-3.5 px-4 rounded-2xl bg-sky-500 hover:bg-sky-400 text-white font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg shadow-sky-500/30 transition-all">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        <span>Liên Hệ Zalo Kích Hoạt</span>
+                    </a>
+                    <button onclick="closePaymentModal()" class="py-3.5 px-4 rounded-2xl bg-white/10 hover:bg-white/15 text-zinc-200 font-bold text-xs sm:text-sm transition-all">
+                        Đóng Cửa Sổ
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= ORDER HISTORY MODAL ================= -->
+    <div id="history-modal" class="fixed inset-0 z-[80] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+        <div class="glass rounded-3xl max-w-lg w-full p-6 border border-white/15 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 class="text-base font-extrabold text-white flex items-center gap-2">
+                    <i data-lucide="receipt" class="w-5 h-5 text-amber-400"></i>
+                    <span>Lịch Sử Đơn Hàng Của Bạn</span>
+                </h3>
+                <button onclick="closeHistoryModal()" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-zinc-400 hover:text-white">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <div id="history-list" class="space-y-3 max-h-80 overflow-y-auto"></div>
+        </div>
+    </div>
+
+    <!-- ================= WRITE FEEDBACK MODAL ================= -->
+    <div id="feedback-modal" class="fixed inset-0 z-[85] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+        <div class="glass rounded-3xl max-w-md w-full p-6 border border-amber-500/30 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 class="text-base font-extrabold text-white">Gửi Đánh Giá Trải Nghiệm</h3>
+                <button onclick="closeFeedbackModal()" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-zinc-400 hover:text-white">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <form onsubmit="handleFeedbackSubmit(event)" class="space-y-3.5">
+                <div class="space-y-1.5">
+                    <label class="text-xs font-bold text-zinc-300">Chấm điểm hài lòng</label>
+                    <div class="flex items-center gap-1.5">
+                        <button type="button" onclick="setFeedbackRating(1)" class="fb-star-btn p-1.5 rounded-lg bg-amber-500/20 text-amber-400"><i data-lucide="star" class="w-5 h-5 fill-amber-400"></i></button>
+                        <button type="button" onclick="setFeedbackRating(2)" class="fb-star-btn p-1.5 rounded-lg bg-amber-500/20 text-amber-400"><i data-lucide="star" class="w-5 h-5 fill-amber-400"></i></button>
+                        <button type="button" onclick="setFeedbackRating(3)" class="fb-star-btn p-1.5 rounded-lg bg-amber-500/20 text-amber-400"><i data-lucide="star" class="w-5 h-5 fill-amber-400"></i></button>
+                        <button type="button" onclick="setFeedbackRating(4)" class="fb-star-btn p-1.5 rounded-lg bg-amber-500/20 text-amber-400"><i data-lucide="star" class="w-5 h-5 fill-amber-400"></i></button>
+                        <button type="button" onclick="setFeedbackRating(5)" class="fb-star-btn p-1.5 rounded-lg bg-amber-500/20 text-amber-400"><i data-lucide="star" class="w-5 h-5 fill-amber-400"></i></button>
+                        <span id="fb-rating-label" class="text-xs font-bold text-amber-300 ml-2">5.0 - Tuyệt vời</span>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div class="space-y-1">
+                        <label class="text-xs font-bold text-zinc-300">Tên của bạn *</label>
+                        <input id="fb-name-input" type="text" required placeholder="VD: Minh Anh" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-white/10 text-sm text-white focus:outline-none focus:border-amber-500">
+                    </div>
+                    <div class="space-y-1">
+                        <label class="text-xs font-bold text-zinc-300">Thiết bị sử dụng</label>
+                        <input id="fb-device-input" type="text" placeholder="VD: iPhone 15 Pro" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-white/10 text-sm text-white focus:outline-none focus:border-amber-500">
+                    </div>
+                </div>
+                <div class="space-y-1">
+                    <label class="text-xs font-bold text-zinc-300">Gói đã kích hoạt</label>
+                    <select id="fb-pkg-select" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-white/10 text-sm text-white focus:outline-none focus:border-amber-500">
+                        <option value="Vĩnh Viễn 200k">Gói Vĩnh Viễn (200k)</option>
+                        <option value="Gói 1 Năm 79k">Gói 1 Năm (79k)</option>
+                        <option value="Gói 1 Ngày 10k">Gói 1 Ngày (10k)</option>
+                        <option value="Trải Nghiệm FREE">Trải Nghiệm FREE Zalo</option>
+                    </select>
+                </div>
+                <div class="space-y-1">
+                    <label class="text-xs font-bold text-zinc-300">Nội dung đánh giá *</label>
+                    <textarea id="fb-content-input" rows="3" required placeholder="Chia sẻ cảm nhận về tốc độ kích hoạt và tính năng Locket Gold..." class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-white/10 text-sm text-white focus:outline-none focus:border-amber-500"></textarea>
+                </div>
+                <button type="submit" class="btn-gold w-full py-3 rounded-2xl text-xs sm:text-sm">Đăng Feedback Công Khai</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ================= PROOF LIGHTBOX MODAL ================= -->
+    <div id="proof-modal" class="fixed inset-0 z-[90] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+        <div class="glass rounded-3xl max-w-md w-full p-6 border border-amber-500/30 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <h4 class="text-sm font-extrabold text-white">Minh Chứng Kích Hoạt Xác Thực</h4>
+                </div>
+                <button onclick="closeProofModal()" class="p-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-zinc-400 hover:text-white">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <div id="proof-modal-body" class="space-y-3"></div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast-box" class="fixed bottom-20 right-5 z-[95] hidden items-center gap-2.5 px-4 py-3 rounded-2xl bg-zinc-900 border border-amber-500/40 text-xs font-bold text-white shadow-2xl">
+        <i data-lucide="sparkles" class="w-4 h-4 text-amber-400"></i>
+        <span id="toast-msg">Thông báo</span>
+    </div>
+
+    <script>
+        // ================= STATE & STORAGE =================
+        let currentUser = JSON.parse(localStorage.getItem('anhhao_current_user') || 'null');
+        let usersDb = JSON.parse(localStorage.getItem('anhhao_users_db') || '[]');
+        let ordersList = JSON.parse(localStorage.getItem('anhhao_orders') || '[]');
+        let activeOrder = { pkg: 'Gói Vĩnh Viễn VIP', amount: 200000, memo: 'LK9888' };
+
+        const defaultFeedbacks = [
+            {
+                id: 'fb-1',
+                name: 'Nguyễn Minh Anh',
+                avatarBg: 'from-amber-400 to-orange-500',
+                pkg: 'Vĩnh Viễn 200k',
+                orderCode: '#LK9841',
+                rating: 5,
+                time: '8 phút trước',
+                device: 'iPhone 15 Pro Max',
+                featureTag: 'Quay Video 60s & Đăng Ảnh Thư Viện',
+                helpfulCount: 42,
+                hasProof: true,
+                proofTitle: 'Bill MB Bank & Màn hình Locket Gold #LK9841',
+                proofSummary: 'Chuyển khoản 200.000đ MB Bank • Kích hoạt huy hiệu Locket Gold sau 22 giây qua Zalo.',
+                shopReply: 'Cảm ơn Minh Anh đã tin tưởng ANH HAO MEDIA! Chúc bạn quay video 60s thật vui cùng bạn bè nhé.',
+                comment: 'Quét QR MB Bank xong nhắn Zalo cho anh Hào chưa tới 25 giây là tài khoản lên Locket Gold luôn! Quay video 60s nét căng, đăng ảnh từ thư viện mượt không bị lỗi gì hết.',
+                verifiedStatus: 'Đã lên Gold Vĩnh Viễn • Hoạt động 100%'
+            },
+            {
+                id: 'fb-2',
+                name: 'Trần Hoàng Nam',
+                avatarBg: 'from-sky-400 to-blue-600',
+                pkg: 'Trải Nghiệm FREE',
+                orderCode: '#FREE209',
+                rating: 5,
+                time: '24 phút trước',
+                device: 'iPhone 13',
+                featureTag: 'Nhận Free 0đ Qua Zalo',
+                helpfulCount: 37,
+                hasProof: true,
+                proofTitle: 'Lịch sử chat Zalo nhận gói Trải Nghiệm FREE #FREE209',
+                proofSummary: 'Gửi Link Locket qua Zalo 0359705623 • Lên Gold trải nghiệm 0đ trong 15 giây.',
+                shopReply: 'Cảm ơn Hoàng Nam! Cần gia hạn lên gói Vĩnh Viễn cứ nhắn Zalo bên mình hỗ trợ ưu đãi nhé.',
+                comment: 'Ban đầu mình xin bản trải nghiệm FREE qua Zalo để test thử, shop nhiệt tình cực kỳ, hướng dẫn đúng 1 bước là lên huy hiệu vàng. Test ok nên mình chốt luôn gói Vĩnh Viễn!',
+                verifiedStatus: 'Đã nhận Free Zalo & Nâng cấp VIP'
+            },
+            {
+                id: 'fb-3',
+                name: 'Lê Ngọc Hân',
+                avatarBg: 'from-pink-400 to-rose-500',
+                pkg: 'Gói 1 Năm 79k',
+                orderCode: '#LK9795',
+                rating: 5,
+                time: '45 phút trước',
+                device: 'iPhone 14 Pro',
+                featureTag: 'Locket Gold + Spotify Premium',
+                helpfulCount: 29,
+                hasProof: true,
+                proofTitle: 'Xác nhận kích hoạt combo Locket Gold + Spotify #LK9795',
+                proofSummary: 'Thanh toán 79.000đ • Mở khóa đầy đủ Locket Gold 12 tháng + tặng Spotify Premium.',
+                comment: 'Giá 79k cho 1 năm mà còn được tặng kèm Spotify Premium quá hời luôn ạ. Không cần đưa mật khẩu tài khoản nên cực kỳ yên tâm, icon Locket Gold nhìn sang xịn.',
+                verifiedStatus: 'Đã kích hoạt Gói 1 Năm • Hoạt động tốt'
+            },
+            {
+                id: 'fb-4',
+                name: 'Phạm Tuấn Kiệt',
+                avatarBg: 'from-emerald-400 to-teal-600',
+                pkg: 'Vĩnh Viễn 200k',
+                orderCode: '#LK9712',
+                rating: 5,
+                time: '2 giờ trước',
+                device: 'Samsung S24 Ultra',
+                featureTag: 'Hỗ Trợ Android & Xem Ai Đã Xem',
+                helpfulCount: 31,
+                hasProof: true,
+                proofTitle: 'Minh chứng kích hoạt Locket Gold trên Android #LK9712',
+                proofSummary: 'Kích hoạt thành công trên Samsung S24 Ultra • Đầy đủ tính năng xem ai đã xem & video 30s.',
+                shopReply: 'Cảm ơn Tuấn Kiệt! Đội ngũ ANH HAO MEDIA hỗ trợ trọn đời cho cả iOS và Android bạn nhé.',
+                comment: 'Mình dùng Android tưởng không lên được nhưng anh Hào hỗ trợ kích hoạt phát ăn ngay. Xem được ai đã xem ảnh với quay video 30s gửi cho người yêu tiện dã man.',
+                verifiedStatus: 'Đã lên Gold Vĩnh Viễn • Bảo hành trọn đời'
+            },
+            {
+                id: 'fb-5',
+                name: 'Đỗ Khánh Linh',
+                avatarBg: 'from-purple-400 to-indigo-600',
+                pkg: 'Gói 1 Năm 79k',
+                orderCode: '#LK9680',
+                rating: 5,
+                time: '4 giờ trước',
+                device: 'iPhone 12',
+                featureTag: 'Mua Nhóm 3 Tài Khoản',
+                helpfulCount: 24,
+                hasProof: false,
+                comment: 'Uy tín 10 điểm nha mọi người, mình mua cho cả nhóm bạn 3 đứa đều lên Gold hết. Có thắc mắc gì nhắn Zalo shop rep trong 1 nốt nhạc.',
+                verifiedStatus: 'Đã kích hoạt 3 tài khoản • Ổn định'
+            },
+            {
+                id: 'fb-6',
+                name: 'Vũ Gia Bảo',
+                avatarBg: 'from-amber-300 to-yellow-600',
+                pkg: 'Vĩnh Viễn 200k',
+                orderCode: '#LK9104',
+                rating: 5,
+                time: 'Hôm qua',
+                device: 'iPhone 16 Pro',
+                featureTag: '35+ Logo App & 8 Filter AI',
+                helpfulCount: 53,
+                hasProof: true,
+                proofTitle: 'Ảnh màn hình bộ 35+ Icon Locket Gold VIP #LK9104',
+                proofSummary: 'Khách hàng VIP sử dụng ổn định hơn 6 tháng • Mở khóa toàn bộ icon app & filter AI.',
+                comment: 'Dùng gói Vĩnh Viễn bên ANH HAO MEDIA gần nửa năm nay chưa từng bị văng hay mất Gold lần nào. Đổi 35+ logo app với filter AI xịn thật sự.',
+                verifiedStatus: 'Khách hàng VIP • Dùng ổn định >6 tháng'
+            },
+            {
+                id: 'fb-7',
+                name: 'Hoàng Thảo Nhi',
+                avatarBg: 'from-rose-400 to-fuchsia-600',
+                pkg: 'Gói 1 Ngày 10k',
+                orderCode: '#LK9590',
+                rating: 5,
+                time: 'Hôm qua',
+                device: 'iPhone 11',
+                featureTag: 'Trải Nghiệm 24H + Spotify',
+                helpfulCount: 19,
+                hasProof: false,
+                comment: 'Mình mua thử gói 1 ngày 10k đi Đà Lạt quay video 30s đăng lên widget cho bạn bè xem. Lên Gold siêu nhanh, mai mình gia hạn lên gói 1 năm luôn.',
+                verifiedStatus: 'Đã kích hoạt Gói 1 Ngày • Rất hài lòng'
+            },
+            {
+                id: 'fb-8',
+                name: 'Bùi Đức Thịnh',
+                avatarBg: 'from-cyan-400 to-sky-600',
+                pkg: 'Vĩnh Viễn 200k',
+                orderCode: '#LK9433',
+                rating: 5,
+                time: '2 ngày trước',
+                device: 'iPhone 15',
+                featureTag: 'Không Cần Mật Khẩu • Bảo Mật',
+                helpfulCount: 34,
+                hasProof: true,
+                proofTitle: 'Xác thực kích hoạt chỉ qua Link Locket #LK9433',
+                proofSummary: 'Không yêu cầu Apple ID hay mật khẩu • Kích hoạt trực tiếp qua đường dẫn kết bạn Locket.',
+                comment: 'Thích nhất ở chỗ chỉ cần gửi đúng Link Locket kết bạn là kích hoạt được, không động chạm gì tới Apple ID hay mật khẩu. Quá chuyên nghiệp!',
+                verifiedStatus: 'Đã lên Gold Vĩnh Viễn • An toàn 100%'
+            },
+            {
+                id: 'fb-9',
+                name: 'Ngô Thanh Trúc',
+                avatarBg: 'from-lime-400 to-emerald-600',
+                pkg: 'Trải Nghiệm FREE',
+                orderCode: '#FREE184',
+                rating: 5,
+                time: '2 ngày trước',
+                device: 'iPhone 13 Pro',
+                featureTag: 'Test Free Trước Khi Mua',
+                helpfulCount: 28,
+                hasProof: true,
+                proofTitle: 'Minh chứng nhận gói Trải Nghiệm FREE 0đ #FREE184',
+                proofSummary: 'Khách hàng nhắn Zalo trải nghiệm miễn phí trước khi nâng cấp gói dài hạn.',
+                comment: 'Nhắn Zalo xin trải nghiệm free mà shop hỗ trợ nhiệt tình như khách VIP luôn, lên Gold thật 100% chứ không phải treo đầu dê bán thịt chó.',
+                verifiedStatus: 'Đã xác thực Trải Nghiệm FREE Zalo'
+            },
+            {
+                id: 'fb-10',
+                name: 'Đặng Quốc Huy',
+                avatarBg: 'from-orange-400 to-red-500',
+                pkg: 'Gói 1 Năm 79k',
+                orderCode: '#LK9311',
+                rating: 5,
+                time: '3 ngày trước',
+                device: 'Xiaomi 14',
+                featureTag: 'Xóa Quảng Cáo & Widget Đẹp',
+                helpfulCount: 21,
+                hasProof: false,
+                comment: 'Xóa sạch quảng cáo dùng sướng hẳn, khung viền widget vàng gold nổi bật trên màn hình chính. Giá 79k quá rẻ so với tự mua trên App Store.',
+                verifiedStatus: 'Đã kích hoạt Gói 1 Năm • Hoạt động tốt'
+            },
+            {
+                id: 'fb-11',
+                name: 'Trịnh Phương Thảo',
+                avatarBg: 'from-violet-400 to-purple-600',
+                pkg: 'Vĩnh Viễn 200k',
+                orderCode: '#LK9208',
+                rating: 5,
+                time: '4 ngày trước',
+                device: 'iPhone 14 Plus',
+                featureTag: 'Tặng Spotify + Filter AI',
+                helpfulCount: 39,
+                hasProof: true,
+                proofTitle: 'Bill MB Bank & Màn hình Locket Gold #LK9208',
+                proofSummary: 'Kích hoạt thành công combo Vĩnh Viễn + Spotify Premium trong 28 giây.',
+                comment: 'Combo Locket Gold vĩnh viễn + Spotify Premium quá đỉnh. Mình vừa nghe nhạc vừa quay video 60s đăng Locket cho ny xem cả ngày không chán.',
+                verifiedStatus: 'Khách hàng VIP • Bảo hành trọn đời'
+            },
+            {
+                id: 'fb-12',
+                name: 'Lý Hoàng Phúc',
+                avatarBg: 'from-teal-400 to-cyan-600',
+                pkg: 'Gói 1 Ngày 10k',
+                orderCode: '#LK9155',
+                rating: 5,
+                time: '5 ngày trước',
+                device: 'iPhone XS Max',
+                featureTag: 'Máy Đời Cũ Vẫn Chạy Mượt',
+                helpfulCount: 17,
+                hasProof: false,
+                comment: 'Máy mình XS Max tưởng không hỗ trợ quay 60s mà lên Gold xong quay mượt ru luôn. Đã giới thiệu thêm mấy đứa bạn trong lớp qua shop.',
+                verifiedStatus: 'Đã kích hoạt Gói 1 Ngày • Hoạt động tốt'
+            }
+        ];
+
+        let feedbacksList = JSON.parse(localStorage.getItem('anhhao_locket_feedbacks_v3') || 'null') || defaultFeedbacks;
+        let currentFbFilter = 'all';
+        let showAllFeedbacks = false;
+        let proofOnlyFilter = false;
+        let selectedFeedbackRating = 5;
+        let likedFeedbackIds = JSON.parse(localStorage.getItem('anhhao_locket_fb_likes') || '[]');
+
+        // ================= TOAST & CLIPBOARD =================
+        function showToast(msg) {
+            const box = document.getElementById('toast-box');
+            const text = document.getElementById('toast-msg');
+            text.textContent = msg;
+            box.classList.remove('hidden');
+            box.classList.add('flex');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => {
+                box.classList.add('hidden');
+                box.classList.remove('flex');
+            }, 3500);
+        }
+
+        function copyText(text, successMsg) {
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(text).catch(() => {});
+            }
+            if (successMsg) showToast(successMsg);
+        }
+
+        // ================= AUTH SYSTEM =================
+        function updateAuthNavbar() {
+            const navArea = document.getElementById('auth-nav-area');
+            if (!navArea) return;
+            if (currentUser) {
+                const displayName = currentUser.fullName || currentUser.username;
+                navArea.innerHTML = `
+                    <div class="flex items-center gap-1.5 bg-amber-500/15 border border-amber-500/35 px-3 py-1.5 rounded-xl">
+                        <span class="w-6 h-6 rounded-lg bg-amber-500 text-black font-extrabold text-xs flex items-center justify-center">${displayName.charAt(0).toUpperCase()}</span>
+                        <span class="text-xs font-extrabold text-amber-300 max-w-[90px] truncate">${displayName}</span>
+                        <button onclick="logoutUser()" title="Đăng xuất" class="ml-1 text-zinc-400 hover:text-red-400">
+                            <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+                `;
+            } else {
+                navArea.innerHTML = `
+                    <button onclick="openAuthModal('login')" class="px-3.5 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-xs font-bold text-white flex items-center gap-1.5 transition-all">
+                        <i data-lucide="user-circle" class="w-4 h-4 text-amber-400"></i>
+                        <span class="hidden sm:inline">Đăng Nhập / Đăng Ký</span>
+                        <span class="sm:hidden">Tài Khoản</span>
+                    </button>
+                `;
+            }
+            lucide.createIcons();
+        }
+
+        function openAuthModal(tab = 'login') {
+            switchAuthTab(tab);
+            const modal = document.getElementById('auth-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeAuthModal() {
+            const modal = document.getElementById('auth-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function switchAuthTab(tab) {
+            const loginForm = document.getElementById('login-form');
+            const regForm = document.getElementById('register-form');
+            const loginBtn = document.getElementById('tab-login-btn');
+            const regBtn = document.getElementById('tab-register-btn');
+            const title = document.getElementById('auth-modal-title');
+
+            if (tab === 'login') {
+                loginForm.classList.remove('hidden');
+                regForm.classList.add('hidden');
+                loginBtn.className = 'py-2.5 rounded-xl text-xs font-extrabold bg-amber-500 text-black transition-all';
+                regBtn.className = 'py-2.5 rounded-xl text-xs font-bold text-zinc-400 hover:text-white transition-all';
+                title.textContent = 'Đăng Nhập Tài Khoản';
+            } else {
+                loginForm.classList.add('hidden');
+                regForm.classList.remove('hidden');
+                regBtn.className = 'py-2.5 rounded-xl text-xs font-extrabold bg-amber-500 text-black transition-all';
+                loginBtn.className = 'py-2.5 rounded-xl text-xs font-bold text-zinc-400 hover:text-white transition-all';
+                title.textContent = 'Đăng Ký Tài Khoản Mới';
+            }
+        }
+
+        function handleRegisterSubmit(e) {
+            e.preventDefault();
+            const fullName = document.getElementById('reg-fullname').value.trim();
+            const username = document.getElementById('reg-username').value.trim();
+            const locketLink = document.getElementById('reg-locket').value.trim();
+            const password = document.getElementById('reg-password').value;
+
+            if (usersDb.some(u => u.username.toLowerCase() === username.toLowerCase())) {
+                showToast('Tên đăng nhập này đã tồn tại, vui lòng chọn tên khác!');
+                return;
+            }
+
+            const newUser = { fullName, username, locketLink, password };
+            usersDb.push(newUser);
+            localStorage.setItem('anhhao_users_db', JSON.stringify(usersDb));
+            currentUser = newUser;
+            localStorage.setItem('anhhao_current_user', JSON.stringify(currentUser));
+            updateAuthNavbar();
+            closeAuthModal();
+            showToast(`Chào mừng ${fullName} đến với ANH HAO MEDIA!`);
+        }
+
+        function handleLoginSubmit(e) {
+            e.preventDefault();
+            const username = document.getElementById('login-username').value.trim();
+            const password = document.getElementById('login-password').value;
+
+            const found = usersDb.find(u => u.username.toLowerCase() === username.toLowerCase() && u.password === password);
+            if (!found) {
+                showToast('Sai tài khoản hoặc mật khẩu! Nếu chưa có hãy bấm Đăng Ký Mới.');
+                return;
+            }
+
+            currentUser = found;
+            localStorage.setItem('anhhao_current_user', JSON.stringify(currentUser));
+            updateAuthNavbar();
+            closeAuthModal();
+            showToast(`Đăng nhập thành công! Xin chào ${found.fullName}`);
+        }
+
+        function logoutUser() {
+            currentUser = null;
+            localStorage.removeItem('anhhao_current_user');
+            updateAuthNavbar();
+            showToast('Đã đăng xuất tài khoản.');
+        }
+
+        // ================= FREE ZALO TRIAL MODAL =================
+        function openFreeZaloModal() {
+            if (currentUser) {
+                if (currentUser.locketLink) document.getElementById('free-locket-link').value = currentUser.locketLink;
+                if (currentUser.fullName) document.getElementById('free-customer-name').value = currentUser.fullName;
+            }
+            const modal = document.getElementById('free-zalo-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeFreeZaloModal() {
+            const modal = document.getElementById('free-zalo-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function submitFreeZaloRequest() {
+            const link = document.getElementById('free-locket-link').value.trim();
+            const name = document.getElementById('free-customer-name').value.trim() || 'Khách mới';
+            if (!link) {
+                showToast('Vui lòng nhập Link Locket kết bạn của bạn!');
+                return;
+            }
+            const msg = `Chào ANH HAO MEDIA, mình tên ${name} muốn nhận gói Locket Gold Trải Nghiệm FREE. Link Locket của mình: ${link}`;
+            copyText(msg, 'Đã sao chép tin nhắn mẫu! Đang mở Zalo...');
+            closeFreeZaloModal();
+            window.open('https://zalo.me/0359705623', '_blank', 'noopener,noreferrer');
+        }
+
+        // ================= PAYMENT QR & ZALO CONFIRMATION =================
+        function openPaymentModal(pkgName, amount) {
+            const memo = 'LK' + Math.floor(1000 + Math.random() * 9000);
+            activeOrder = { pkg: pkgName, amount, memo };
+
+            document.getElementById('pay-pkg-title').textContent = `${pkgName} — ${amount.toLocaleString('vi-VN')}đ`;
+            document.getElementById('pay-amount-text').textContent = `${amount.toLocaleString('vi-VN')}đ`;
+            document.getElementById('pay-memo-text').textContent = memo;
+            document.getElementById('vietqr-img').src = `https://img.vietqr.io/image/MB-0359705623-compact2.png?amount=${amount}&addInfo=${memo}&accountName=ANH%20HAO%20MEDIA`;
+
+            if (currentUser && currentUser.locketLink) {
+                document.getElementById('pay-locket-link').value = currentUser.locketLink;
+            }
+
+            document.getElementById('payment-step-qr').classList.remove('hidden');
+            document.getElementById('payment-step-success').classList.add('hidden');
+
+            const modal = document.getElementById('payment-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closePaymentModal() {
+            const modal = document.getElementById('payment-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function confirmPaymentCompleted() {
+            const locketLink = document.getElementById('pay-locket-link').value.trim();
+            if (!locketLink) {
+                showToast('Vui lòng nhập Link Locket của bạn trước khi xác nhận!');
+                return;
+            }
+
+            const orderObj = {
+                id: activeOrder.memo,
+                pkg: activeOrder.pkg,
+                amount: activeOrder.amount,
+                locketLink,
+                time: new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })
+            };
+            ordersList.unshift(orderObj);
+            localStorage.setItem('anhhao_orders', JSON.stringify(ordersList));
+            updateOrderBadge();
+
+            document.getElementById('success-order-id').textContent = `#${orderObj.id}`;
+            document.getElementById('success-order-summary').textContent = `${orderObj.pkg} • ${orderObj.amount.toLocaleString('vi-VN')}đ • Link: ${locketLink}`;
+            activeOrder.locketLink = locketLink;
+
+            document.getElementById('payment-step-qr').classList.add('hidden');
+            document.getElementById('payment-step-success').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function copyOrderToZalo() {
+            const text = `Chào ANH HAO MEDIA, mình đã thanh toán đơn #${activeOrder.memo} (${activeOrder.pkg} - ${activeOrder.amount.toLocaleString('vi-VN')}đ). Link Locket của mình: ${activeOrder.locketLink || ''}`;
+            copyText(text, 'Đã sao chép thông tin đơn hàng để dán vào Zalo!');
+        }
+
+        // ================= ORDER HISTORY =================
+        function updateOrderBadge() {
+            const badge = document.getElementById('order-badge');
+            if (badge) badge.textContent = ordersList.length;
+        }
+
+        function openHistoryModal() {
+            const listEl = document.getElementById('history-list');
+            if (ordersList.length === 0) {
+                listEl.innerHTML = `<div class="text-center py-8 text-xs text-zinc-400">Bạn chưa có đơn hàng nào trên trình duyệt này.</div>`;
+            } else {
+                listEl.innerHTML = ordersList.map(o => `
+                    <div class="p-4 rounded-2xl bg-zinc-900/90 border border-white/10 flex items-center justify-between gap-3 text-xs">
+                        <div class="min-w-0">
+                            <div class="font-extrabold text-white">#${o.id} • ${o.pkg}</div>
+                            <div class="text-zinc-400 truncate mt-0.5">${o.locketLink}</div>
+                            <div class="text-emerald-400 font-bold mt-1">${o.amount.toLocaleString('vi-VN')}đ • ${o.time}</div>
+                        </div>
+                        <a href="https://zalo.me/0359705623" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl bg-sky-500 text-white font-extrabold shrink-0">Nhắn Zalo</a>
+                    </div>
+                `).join('');
+            }
+            const modal = document.getElementById('history-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeHistoryModal() {
+            const modal = document.getElementById('history-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // ================= FEEDBACKS RENDER & ACTIONS =================
+        function renderFeedbacks(filterPkg = currentFbFilter) {
+            currentFbFilter = filterPkg;
+            const grid = document.getElementById('feedbacks-grid');
+            const moreWrapper = document.getElementById('feedbacks-more-wrapper');
+            const toggleBtn = document.getElementById('toggle-more-fb-btn');
+            const searchQuery = (document.getElementById('fb-search-input')?.value || '').trim().toLowerCase();
+            const sortBy = document.getElementById('fb-sort-select')?.value || 'newest';
+            if (!grid) return;
+
+            let filtered = filterPkg === 'all'
+                ? [...feedbacksList]
+                : feedbacksList.filter(item => item.pkg === filterPkg);
+
+            if (proofOnlyFilter) {
+                filtered = filtered.filter(item => item.hasProof);
+            }
+
+            if (searchQuery) {
+                filtered = filtered.filter(item =>
+                    (item.name || '').toLowerCase().includes(searchQuery) ||
+                    (item.device || '').toLowerCase().includes(searchQuery) ||
+                    (item.comment || '').toLowerCase().includes(searchQuery) ||
+                    (item.featureTag || '').toLowerCase().includes(searchQuery)
+                );
+            }
+
+            if (sortBy === 'helpful') {
+                filtered.sort((a, b) => (b.helpfulCount || 0) - (a.helpfulCount || 0));
+            }
+
+            const isDefaultView = filterPkg === 'all' && !proofOnlyFilter && !searchQuery && sortBy === 'newest';
+            const visibleItems = (isDefaultView && !showAllFeedbacks) ? filtered.slice(0, 6) : filtered;
+
+            if (moreWrapper && toggleBtn) {
+                if (isDefaultView && filtered.length > 6) {
+                    moreWrapper.classList.remove('hidden');
+                    toggleBtn.innerHTML = showAllFeedbacks
+                        ? `<span>Thu Gọn Đánh Giá</span><i data-lucide="chevron-up" class="w-4 h-4"></i>`
+                        : `<span>Xem Thêm ${filtered.length - 6} Đánh Giá Khách Hàng</span><i data-lucide="chevron-down" class="w-4 h-4"></i>`;
+                } else {
+                    moreWrapper.classList.add('hidden');
+                }
+            }
+
+            if (visibleItems.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full glass rounded-3xl p-10 text-center border border-white/10 space-y-2">
+                        <p class="text-sm font-bold text-white">Không tìm thấy đánh giá phù hợp</p>
+                        <p class="text-xs text-zinc-400">Hãy thử xóa từ khóa tìm kiếm hoặc chọn bộ lọc khác.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = visibleItems.map(fb => {
+                const initial = (fb.name || 'K').charAt(0).toUpperCase();
+                const isLiked = likedFeedbackIds.includes(fb.id);
+                const likes = (fb.helpfulCount || 15) + (isLiked ? 1 : 0);
+                const starsCount = fb.rating || 5;
+                const starsHtml = Array.from({ length: 5 }, (_, idx) =>
+                    `<i data-lucide="star" class="w-3.5 h-3.5 ${idx < starsCount ? 'fill-amber-400 text-amber-400' : 'text-zinc-600'}"></i>`
+                ).join('');
+
+                return `
+                    <div class="glass rounded-3xl p-6 border border-white/10 hover:border-amber-500/45 transition-all flex flex-col justify-between space-y-4">
+                        <div class="space-y-3.5">
+                            <div class="flex items-start justify-between gap-3">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br ${fb.avatarBg || 'from-amber-400 to-orange-500'} text-black font-extrabold text-base flex items-center justify-center shadow-lg shrink-0">
+                                        ${initial}
+                                    </div>
+                                    <div>
+                                        <div class="flex items-center gap-1.5">
+                                            <h4 class="font-bold text-white text-sm">${fb.name}</h4>
+                                            <i data-lucide="badge-check" class="w-4 h-4 text-sky-400 shrink-0"></i>
+                                        </div>
+                                        <p class="text-[11px] text-zinc-400">${fb.device || 'iPhone'} • ${fb.time}</p>
+                                    </div>
+                                </div>
+                                <div class="text-right shrink-0">
+                                    <span class="px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-500/30 text-amber-300 text-[10px] font-extrabold block">
+                                        ${fb.pkg}
+                                    </span>
+                                    <span class="text-[10px] font-mono text-zinc-500 mt-0.5 block">${fb.orderCode || '#LKVIP'}</span>
+                                </div>
+                            </div>
+
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div class="flex items-center gap-1">${starsHtml}</div>
+                                <span class="px-2 py-0.5 rounded-md bg-white/[0.05] border border-white/10 text-[10px] font-semibold text-zinc-300">
+                                    ${fb.featureTag || 'Locket Gold VIP'}
+                                </span>
+                            </div>
+
+                            <p class="text-xs sm:text-sm text-zinc-200 leading-relaxed">"${fb.comment}"</p>
+
+                            ${fb.hasProof ? `
+                                <button type="button" onclick="openProofModal('${fb.id}')" class="w-full p-2.5 rounded-xl bg-amber-500/[0.07] hover:bg-amber-500/[0.13] border border-amber-500/25 flex items-center justify-between gap-2 text-left transition-all">
+                                    <div class="flex items-center gap-2 min-w-0">
+                                        <div class="w-7 h-7 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center shrink-0">
+                                            <i data-lucide="file-check-2" class="w-4 h-4"></i>
+                                        </div>
+                                        <span class="text-[11px] font-semibold text-amber-200 truncate">${fb.proofTitle}</span>
+                                    </div>
+                                    <span class="text-[10px] font-extrabold text-amber-400 shrink-0">Xem bill</span>
+                                </button>
+                            ` : ''}
+
+                            ${fb.shopReply ? `
+                                <div class="p-3 rounded-xl bg-white/[0.03] border-l-2 border-amber-400 text-[11px] text-zinc-300 space-y-0.5">
+                                    <div class="font-extrabold text-amber-400 flex items-center gap-1">
+                                        <i data-lucide="crown" class="w-3 h-3"></i>
+                                        <span>Phản hồi từ ANH HAO MEDIA</span>
+                                    </div>
+                                    <p class="text-zinc-400 leading-relaxed">${fb.shopReply}</p>
+                                </div>
+                            ` : ''}
+                        </div>
+
+                        <div class="pt-3 border-t border-white/[0.08] flex items-center justify-between gap-2 text-[11px]">
+                            <span class="inline-flex items-center gap-1.5 text-emerald-400 font-semibold truncate">
+                                <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+                                <span class="truncate">${fb.verifiedStatus}</span>
+                            </span>
+                            <button onclick="toggleHelpfulFeedback('${fb.id}')" class="px-2.5 py-1 rounded-lg border transition-all flex items-center gap-1 shrink-0 ${isLiked ? 'bg-amber-500/20 border-amber-500/40 text-amber-300 font-bold' : 'bg-white/[0.03] border-white/10 text-zinc-400 hover:text-white'}">
+                                <i data-lucide="thumbs-up" class="w-3 h-3"></i>
+                                <span>Hữu ích (${likes})</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            const allTab = document.getElementById('fb-tab-all');
+            if (allTab) allTab.textContent = `Tất Cả Đánh Giá (${feedbacksList.length})`;
+            lucide.createIcons();
+        }
+
+        function toggleProofOnlyFilter() {
+            proofOnlyFilter = !proofOnlyFilter;
+            const btn = document.getElementById('fb-proof-only-btn');
+            if (btn) {
+                btn.className = proofOnlyFilter
+                    ? 'px-3 py-2 rounded-xl text-xs font-extrabold bg-amber-500/20 border border-amber-500/50 text-amber-300 flex items-center gap-1.5 transition-all'
+                    : 'px-3 py-2 rounded-xl text-xs font-semibold bg-white/[0.04] border border-white/10 text-zinc-300 hover:text-white flex items-center gap-1.5 transition-all';
+            }
+            renderFeedbacks(currentFbFilter);
+        }
+
+        function openProofModal(fbId) {
+            const fb = feedbacksList.find(item => item.id === fbId);
+            if (!fb) return;
+            const body = document.getElementById('proof-modal-body');
+            body.innerHTML = `
+                <div class="p-4 rounded-2xl bg-zinc-900/90 border border-white/10 space-y-3">
+                    <div class="flex items-center justify-between text-xs">
+                        <span class="text-zinc-400">Mã đơn hàng:</span>
+                        <span class="font-mono font-bold text-amber-400">${fb.orderCode}</span>
+                    </div>
+                    <div class="flex items-center justify-between text-xs">
+                        <span class="text-zinc-400">Khách hàng:</span>
+                        <span class="font-bold text-white">${fb.name} (${fb.device})</span>
+                    </div>
+                    <div class="flex items-center justify-between text-xs">
+                        <span class="text-zinc-400">Gói dịch vụ:</span>
+                        <span class="font-bold text-emerald-400">${fb.pkg}</span>
+                    </div>
+                    <div class="pt-2 border-t border-white/10 text-xs text-zinc-300 leading-relaxed">
+                        ${fb.proofSummary || 'Đơn hàng đã được đối soát thanh toán và kích hoạt Locket Gold thành công qua Zalo 0359705623.'}
+                    </div>
+                </div>
+                <a href="https://zalo.me/0359705623" target="_blank" rel="noopener noreferrer" class="w-full py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-white font-extrabold text-xs flex items-center justify-center gap-2 transition-all">
+                    <i data-lucide="message-circle" class="w-4 h-4"></i>
+                    <span>Nhắn Zalo Kích Hoạt Ngay Như ${fb.name}</span>
+                </a>
+            `;
+            const modal = document.getElementById('proof-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeProofModal() {
+            const modal = document.getElementById('proof-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function setFeedbackRating(stars) {
+            selectedFeedbackRating = stars;
+            const labels = { 1: '1.0 - Chưa hài lòng', 2: '2.0 - Bình thường', 3: '3.0 - Khá ổn', 4: '4.0 - Rất tốt', 5: '5.0 - Tuyệt vời' };
+            const labelEl = document.getElementById('fb-rating-label');
+            if (labelEl) labelEl.textContent = labels[stars] || '5.0 - Tuyệt vời';
+            document.querySelectorAll('.fb-star-btn').forEach((btn, idx) => {
+                const active = idx < stars;
+                btn.className = active
+                    ? 'fb-star-btn p-1.5 rounded-lg bg-amber-500/20 text-amber-400'
+                    : 'fb-star-btn p-1.5 rounded-lg bg-white/5 text-zinc-500';
+                btn.innerHTML = `<i data-lucide="star" class="w-5 h-5 ${active ? 'fill-amber-400' : ''}"></i>`;
+            });
+            lucide.createIcons();
+        }
+
+        function toggleMoreFeedbacks() {
+            showAllFeedbacks = !showAllFeedbacks;
+            renderFeedbacks('all');
+        }
+
+        function toggleHelpfulFeedback(fbId) {
+            if (likedFeedbackIds.includes(fbId)) {
+                likedFeedbackIds = likedFeedbackIds.filter(id => id !== fbId);
+            } else {
+                likedFeedbackIds.push(fbId);
+                showToast('Cảm ơn bạn đã bình chọn đánh giá hữu ích!');
+            }
+            localStorage.setItem('anhhao_locket_fb_likes', JSON.stringify(likedFeedbackIds));
+            renderFeedbacks(currentFbFilter);
+        }
+
+        function filterFeedbacks(pkgName) {
+            document.querySelectorAll('.fb-tab').forEach(btn => {
+                btn.className = 'fb-tab px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/[0.04] text-zinc-300 hover:text-white transition-all';
+            });
+            const activeTab = document.getElementById('fb-tab-' + pkgName);
+            if (activeTab) {
+                activeTab.className = 'fb-tab px-3.5 py-2 rounded-xl text-xs font-extrabold bg-amber-500 text-black transition-all';
+            }
+            renderFeedbacks(pkgName);
+        }
+
+        function openFeedbackModal() {
+            const nameInput = document.getElementById('fb-name-input');
+            if (nameInput && currentUser) {
+                nameInput.value = currentUser.fullName || currentUser.username;
+            }
+            setFeedbackRating(5);
+            const modal = document.getElementById('feedback-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeFeedbackModal() {
+            const modal = document.getElementById('feedback-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function handleFeedbackSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('fb-name-input').value.trim();
+            const device = (document.getElementById('fb-device-input')?.value || '').trim() || 'Khách hàng xác thực';
+            const pkg = document.getElementById('fb-pkg-select').value;
+            const comment = document.getElementById('fb-content-input').value.trim();
+
+            const newFb = {
+                id: 'fb-' + Date.now(),
+                name,
+                avatarBg: 'from-amber-400 to-yellow-500',
+                pkg,
+                orderCode: '#LK' + Math.floor(1000 + Math.random() * 9000),
+                rating: selectedFeedbackRating,
+                time: 'Vừa xong',
+                device,
+                featureTag: 'Locket Gold VIP',
+                helpfulCount: 1,
+                hasProof: false,
+                comment,
+                verifiedStatus: `Đã kích hoạt ${pkg} • Hoạt động tốt`
+            };
+
+            feedbacksList.unshift(newFb);
+            localStorage.setItem('anhhao_locket_feedbacks_v3', JSON.stringify(feedbacksList));
+            renderFeedbacks('all');
+            closeFeedbackModal();
+            document.getElementById('fb-content-input').value = '';
+            showToast('Cảm ơn bạn! Feedback của bạn đã được hiển thị trên trang.');
+        }
+
+        // ================= LIVE TICKER ROTATION =================
+        const tickerMessages = [
+            'Khách hàng Minh Anh vừa kích hoạt <b>Gói Vĩnh Viễn (200.000đ)</b> qua Zalo trong 22 giây!',
+            'Khách hàng Hoàng Nam vừa nhận <b>Gói Trải Nghiệm FREE 0đ</b> qua Zalo 0359.705.623!',
+            'Khách hàng Ngọc Hân vừa kích hoạt <b>Gói 1 Năm VIP (79.000đ)</b> + tặng Spotify Premium!',
+            'Khách hàng Tuấn Kiệt (Android) vừa nâng cấp <b>Gói Vĩnh Viễn (200.000đ)</b> thành công!'
+        ];
+        let tickerIdx = 0;
+        setInterval(() => {
+            tickerIdx = (tickerIdx + 1) % tickerMessages.length;
+            const el = document.getElementById('live-ticker-text');
+            if (el) el.innerHTML = tickerMessages[tickerIdx];
+        }, 4500);
+
+        // ================= INIT =================
+        document.addEventListener('DOMContentLoaded', () => {
+            updateAuthNavbar();
+            updateOrderBadge();
+            renderFeedbacks('all');
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
